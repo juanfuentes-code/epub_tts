@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPUB to Audio — Convierte ebooks en audiolibros</title>
+    <link rel="stylesheet" href="/static/landing.css">
+</head>
+<body>
+
+    <!-- ── Nav ────────────────────────────────────────────────── -->
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-logo">
+                <div class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+                        <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                    </svg>
+                </div>
+                <span>EPUB to Audio</span>
+            </div>
+            <a href="/app" class="nav-cta">Comenzar &rarr;</a>
+        </div>
+    </nav>
+
+    <!-- ── Hero ───────────────────────────────────────────────── -->
+    <section class="hero">
+        <!-- Animated blobs -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    macOS Native &bull; Sin servidores externos &bull; Gratis
+                </div>
+
+                <h1>
+                    Tus libros,<br>
+                    <span class="gradient-text">en tu voz favorita</span>
+                </h1>
+
+                <p class="hero-sub">
+                    Convierte cualquier EPUB en un audiolibro MP3 usando las voces
+                    nativas de macOS. Empieza a escuchar en segundos, sin esperar
+                    a que termine la generación.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="/app" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                            <path d="M12 2l1.09 3.26L16.5 4l-1.85 3.03L18 9l-3.41.28L12 12l-2.59-2.72L6 9l3.35-1.97L7.5 4l3.41 1.26L12 2z"/>
+                        </svg>
+                        Convertir un EPUB
+                    </a>
+                    <a href="#como-funciona" class="btn-ghost">Cómo funciona &darr;</a>
+                </div>
+
+                <p class="hero-note">Solo para macOS · No se necesita internet para generar el audio</p>
+            </div>
+
+            <!-- App mockup -->
+            <div class="hero-mockup" aria-hidden="true">
+                <div class="mockup-card">
+                    <div class="mockup-header">
+                        <div class="mockup-dot"></div>
+                        <div class="mockup-dot"></div>
+                        <div class="mockup-dot"></div>
+                    </div>
+                    <div class="mockup-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+                            <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                        </svg>
+                    </div>
+                    <div class="mockup-title">EPUB to Audio</div>
+                    <div class="mockup-row">
+                        <div class="mockup-field">
+                            <div class="mockup-label">Idioma</div>
+                            <div class="mockup-select">🇪🇸 Español (España)</div>
+                        </div>
+                        <div class="mockup-field">
+                            <div class="mockup-label">Voz</div>
+                            <div class="mockup-select">Marisol (Premium)</div>
+                        </div>
+                    </div>
+                    <div class="mockup-drop">
+                        <div class="mockup-upload-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <span>mi-libro.epub</span>
+                    </div>
+                    <div class="mockup-progress">
+                        <div class="mockup-progress-bar">
+                            <div class="mockup-progress-fill"></div>
+                        </div>
+                        <div class="mockup-status">Generando audio… 14 / 38 bloques</div>
+                    </div>
+                    <div class="mockup-btn">▶ Reproduciendo capítulo 3</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Features ───────────────────────────────────────────── -->
+    <section class="features" id="features">
+        <div class="section-inner">
+            <h2 class="section-title">Todo lo que necesitas</h2>
+            <p class="section-sub">Diseñado para ser simple, rápido y completamente local.</p>
+
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                    </div>
+                    <h3>Reproducción progresiva</h3>
+                    <p>Empieza a escuchar en segundos. El audio se genera en bloques y puedes reproducir desde el primero mientras el resto se crea en segundo plano.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                    </div>
+                    <h3>37 voces nativas</h3>
+                    <p>Inglés (US y UK) y Español (España y México), incluyendo voces Premium de alta calidad ya instaladas en tu Mac.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h3>Velocidad ajustable</h3>
+                    <p>Controla el ritmo de lectura de 80 a 400 palabras por minuto. Perfecto para absorber contenido denso o relajarte con una novela.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                    </div>
+                    <h3>Descarga en MP3</h3>
+                    <p>Al terminar la generación, descarga el audiolibro completo como un único MP3. Llévalo a cualquier reproductor o dispositivo.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <h3>100% local y privado</h3>
+                    <p>El audio se genera directamente en tu Mac. Tu libro nunca sale de tu ordenador. Sin suscripciones, sin cuotas, sin límites.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+                            <line x1="8" y1="18" x2="21" y2="18"/>
+                            <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/>
+                            <line x1="3" y1="18" x2="3.01" y2="18"/>
+                        </svg>
+                    </div>
+                    <h3>Navegación por capítulos</h3>
+                    <p>Salta a cualquier capítulo ya generado con un clic. La barra lateral muestra el progreso de cada sección en tiempo real.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── How it works ───────────────────────────────────────── -->
+    <section class="how" id="como-funciona">
+        <div class="section-inner">
+            <h2 class="section-title">Tres pasos, y a escuchar</h2>
+
+            <div class="steps">
+                <div class="step reveal">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Sube tu EPUB</h3>
+                        <p>Arrastra el archivo o selecciónalo desde tu Mac. Se parsea localmente de forma instantánea.</p>
+                    </div>
+                </div>
+                <div class="step-connector" aria-hidden="true"></div>
+                <div class="step reveal">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Elige voz y velocidad</h3>
+                        <p>Selecciona el idioma, la voz y el ritmo de lectura que mejor se adapten al libro.</p>
+                    </div>
+                </div>
+                <div class="step-connector" aria-hidden="true"></div>
+                <div class="step reveal">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Escucha y descarga</h3>
+                        <p>La reproducción empieza en segundos. Descarga el MP3 completo cuando termine.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Bottom CTA ─────────────────────────────────────────── -->
+    <section class="cta-section">
+        <div class="cta-blob cta-blob-1"></div>
+        <div class="cta-blob cta-blob-2"></div>
+        <div class="section-inner cta-inner">
+            <h2>Listo para escuchar tu próximo libro?</h2>
+            <p>Sin registro. Sin instalación adicional. Solo arrastra tu EPUB.</p>
+            <a href="/app" class="btn-primary btn-large">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M12 2l1.09 3.26L16.5 4l-1.85 3.03L18 9l-3.41.28L12 12l-2.59-2.72L6 9l3.35-1.97L7.5 4l3.41 1.26L12 2z"/>
+                </svg>
+                Comenzar ahora &rarr;
+            </a>
+        </div>
+    </section>
+
+    <!-- ── Footer ─────────────────────────────────────────────── -->
+    <footer class="landing-footer">
+        <div class="section-inner footer-inner">
+            <div class="footer-logo">
+                <div class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+                        <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                    </svg>
+                </div>
+                <span>EPUB to Audio</span>
+            </div>
+            <p class="footer-note">Powered by macOS Text-to-Speech · Solo para macOS</p>
+        </div>
+    </footer>
+
+    <script src="/static/landing.js"></script>
+</body>
+</html>

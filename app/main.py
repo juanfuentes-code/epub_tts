@@ -23,6 +23,11 @@ sessions: dict[str, dict] = {}
 
 
 @app.get("/")
+async def landing():
+    return FileResponse("static/landing.html")
+
+
+@app.get("/app")
 async def index():
     return FileResponse("static/index.html")
 
