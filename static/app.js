@@ -11,10 +11,7 @@ class AudioChunkPlayer {
 
         this.audio.addEventListener("ended", () => this._onChunkEnded());
         this.audio.addEventListener("pause", () => {
-            // Distinguish user pause from natural end
-            if (!this.audio.ended) {
-                this.userPaused = true;
-            }
+            if (!this.audio.ended) this.userPaused = true;
         });
         this.audio.addEventListener("play", () => {
             this.userPaused = false;
@@ -24,20 +21,17 @@ class AudioChunkPlayer {
     addChunk(chunkInfo) {
         this.chunks.push(chunkInfo);
 
-        // Auto-start on first chunk
         if (this.chunks.length === 1 && !this.userPaused) {
             this.playChunk(0);
             return;
         }
 
-        // Resume if we were waiting for the next chunk
         if (this.waitingForNext && !this.userPaused) {
             this.waitingForNext = false;
             this.playChunk(this.chunks.length - 1);
             return;
         }
 
-        // Preload if we're playing the chunk right before this one
         this._preloadNext();
     }
 
@@ -46,9 +40,7 @@ class AudioChunkPlayer {
         this.currentIndex = index;
         const chunk = this.chunks[index];
         this.audio.src = chunk.url;
-        this.audio.play().catch(() => {
-            // Autoplay blocked - user needs to click play
-        });
+        this.audio.play().catch(() => {});
         this.isPlaying = true;
         this.waitingForNext = false;
         this._updateNowPlaying(chunk);
@@ -69,7 +61,6 @@ class AudioChunkPlayer {
     _preloadNext() {
         const nextIndex = this.currentIndex + 1;
         if (nextIndex < this.chunks.length) {
-            // Use link preload
             const existing = document.querySelector(
                 `link[data-preload-chunk="${nextIndex}"]`
             );
@@ -86,10 +77,9 @@ class AudioChunkPlayer {
     _updateNowPlaying(chunk) {
         document.getElementById("chapter-label").textContent = chunk.chapterTitle;
         document.getElementById("chunk-label").textContent =
-            `(Part ${chunk.index + 1} of ${chunk.totalChunks})`;
+            `Parte ${chunk.index + 1} de ${chunk.totalChunks}`;
         updateWaitingState(false);
 
-        // Highlight active chapter in sidebar
         document.querySelectorAll("#chapters-ul li").forEach((li) => {
             li.classList.toggle("active", li.dataset.title === chunk.chapterTitle);
         });
@@ -99,13 +89,20 @@ class AudioChunkPlayer {
 // ── Globals ─────────────────────────────────────────────────────────
 
 let player = null;
+let voiceGroups = [];
+
+const GROUP_FLAGS = {
+    "English (US)":     "🇺🇸",
+    "English (UK)":     "🇬🇧",
+    "Español (España)": "🇪🇸",
+    "Español (México)": "🇲🇽",
+};
 
 // ── DOM helpers ─────────────────────────────────────────────────────
 
 function showError(msg) {
-    const area = document.getElementById("error-area");
     document.getElementById("error-message").textContent = msg;
-    area.classList.remove("hidden");
+    document.getElementById("error-area").classList.remove("hidden");
 }
 
 function hideError() {
@@ -124,14 +121,13 @@ function updateProgressText(msg) {
 function updateWaitingState(waiting) {
     if (waiting) {
         document.getElementById("chunk-label").textContent =
-            "Waiting for next section...";
+            "Esperando siguiente sección...";
     }
 }
 
 function showDownloadButton(url) {
-    const area = document.getElementById("download-area");
     document.getElementById("download-link").href = url;
-    area.classList.remove("hidden");
+    document.getElementById("download-area").classList.remove("hidden");
 }
 
 function populateChapterList(chapters) {
@@ -164,10 +160,10 @@ function startGeneration(sessionId, totalChunks) {
             case "progress":
                 if (msg.status === "generating") {
                     updateProgressText(
-                        `Generating audio: chunk ${msg.chunk_index + 1} of ${msg.total_chunks} — ${msg.chapter_title}`
+                        `Generando audio: bloque ${msg.chunk_index + 1} de ${msg.total_chunks} — ${msg.chapter_title}`
                     );
                 } else if (msg.status === "concatenating") {
-                    updateProgressText("Combining all audio into final MP3...");
+                    updateProgressText("Combinando todo el audio en el MP3 final...");
                 }
                 break;
 
@@ -180,13 +176,13 @@ function startGeneration(sessionId, totalChunks) {
                 });
                 updateProgressBar(msg.chunk_index + 1, msg.total_chunks);
                 updateProgressText(
-                    `Ready: ${msg.chunk_index + 1} of ${msg.total_chunks} chunks — ${msg.chapter_title}`
+                    `Listo: ${msg.chunk_index + 1} de ${msg.total_chunks} bloques — ${msg.chapter_title}`
                 );
                 break;
 
             case "complete":
                 updateProgressBar(totalChunks, totalChunks);
-                updateProgressText("Generation complete!");
+                updateProgressText("¡Generación completada!");
                 showDownloadButton(msg.download_url);
                 break;
 
@@ -196,14 +192,7 @@ function startGeneration(sessionId, totalChunks) {
         }
     };
 
-    ws.onerror = () => showError("WebSocket connection error.");
-    ws.onclose = () => {
-        // Only show error if not complete
-        const progressText = document.getElementById("progress-text").textContent;
-        if (!progressText.includes("complete")) {
-            // Connection closed before completion — generation may still be in progress
-        }
-    };
+    ws.onerror = () => showError("Error de conexión WebSocket.");
 }
 
 // ── Upload handler ──────────────────────────────────────────────────
@@ -212,12 +201,11 @@ document.getElementById("upload-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     hideError();
 
-    const fileInput = document.getElementById("epub-file");
     const voiceId = document.getElementById("voice-select").value;
     const btn = document.getElementById("convert-btn");
 
     if (!fileInput.files.length) {
-        showError("Please select an EPUB file.");
+        showError("Por favor, selecciona un archivo EPUB.");
         return;
     }
 
@@ -227,40 +215,67 @@ document.getElementById("upload-form").addEventListener("submit", async (e) => {
     formData.append("rate", document.getElementById("rate-slider").value);
 
     btn.disabled = true;
-    btn.textContent = "Uploading...";
+    btn.innerHTML = `<svg class="btn-icon spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Subiendo...`;
 
     try {
-        const resp = await fetch("/api/upload", {
-            method: "POST",
-            body: formData,
-        });
+        const resp = await fetch("/api/upload", { method: "POST", body: formData });
         const data = await resp.json();
 
         if (data.error) {
             showError(data.error);
-            btn.disabled = false;
-            btn.textContent = "Convert to Audio";
+            resetBtn();
             return;
         }
 
-        // Switch to player view
         document.getElementById("upload-section").classList.add("hidden");
         document.getElementById("player-section").classList.remove("hidden");
 
-        // Setup player
         player = new AudioChunkPlayer(document.getElementById("audio-player"));
-
-        // Populate chapter list
         populateChapterList(data.chapters);
-
-        // Start generation via WebSocket
         startGeneration(data.session_id, data.total_chunks);
+
     } catch (err) {
-        showError("Upload failed: " + err.message);
-        btn.disabled = false;
-        btn.textContent = "Convert to Audio";
+        showError("Error al subir el archivo: " + err.message);
+        resetBtn();
     }
 });
+
+function resetBtn() {
+    const btn = document.getElementById("convert-btn");
+    btn.disabled = false;
+    btn.innerHTML = `<svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l1.09 3.26L16.5 4l-1.85 3.03L18 9l-3.41.28L12 12l-2.59-2.72L6 9l3.35-1.97L7.5 4l3.41 1.26L12 2z"/>
+        <path d="M5 17l.73 2.18L8 18.5l-1.23 2.02L9 22l-2.27.19L5 24l-1.73-1.81L1 22l2.23-1.31L2 18.5l2.27.68L5 17z" opacity=".6"/>
+    </svg> Convertir a Audio`;
+}
+
+// ── Language → Voice filter ─────────────────────────────────────────
+
+function populateVoicesForGroup(groupName) {
+    const voiceSelect = document.getElementById("voice-select");
+    voiceSelect.innerHTML = "";
+    voiceSelect.disabled = false;
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.textContent = "Seleccionar...";
+    voiceSelect.appendChild(placeholder);
+
+    const group = voiceGroups.find((g) => g.group === groupName);
+    if (!group) return;
+
+    for (const v of group.voices) {
+        const option = document.createElement("option");
+        option.value = v.id;
+        option.textContent = v.label;
+        voiceSelect.appendChild(option);
+    }
+
+    // Reset convert button
+    convertBtn.disabled = true;
+}
 
 // ── Speed slider UX ─────────────────────────────────────────────────
 
@@ -277,12 +292,18 @@ const dropZone = document.getElementById("drop-zone");
 const fileNameDisplay = document.getElementById("file-name");
 const convertBtn = document.getElementById("convert-btn");
 
+function updateConvertBtn() {
+    const hasFile = fileInput.files.length > 0;
+    const hasVoice = document.getElementById("voice-select").value !== "";
+    convertBtn.disabled = !(hasFile && hasVoice);
+}
+
 fileInput.addEventListener("change", () => {
     if (fileInput.files.length) {
         fileNameDisplay.textContent = fileInput.files[0].name;
         fileNameDisplay.classList.remove("hidden");
-        document.querySelector(".drop-text").classList.add("hidden");
-        convertBtn.disabled = !document.getElementById("voice-select").value;
+        document.querySelector(".drop-title").textContent = "Archivo seleccionado";
+        updateConvertBtn();
     }
 });
 
@@ -309,33 +330,36 @@ dropZone.addEventListener("drop", (e) => {
 window.addEventListener("DOMContentLoaded", async () => {
     try {
         const resp = await fetch("/api/voices");
-        const groups = await resp.json();
-        const select = document.getElementById("voice-select");
-        select.innerHTML = "";
+        voiceGroups = await resp.json();
 
-        const placeholder = document.createElement("option");
-        placeholder.value = "";
-        placeholder.disabled = true;
-        placeholder.selected = true;
-        placeholder.textContent = "Select a voice...";
-        select.appendChild(placeholder);
+        const langSelect = document.getElementById("language-select");
 
-        for (const group of groups) {
-            const optgroup = document.createElement("optgroup");
-            optgroup.label = group.group;
-            for (const v of group.voices) {
-                const option = document.createElement("option");
-                option.value = v.id;
-                option.textContent = v.label;
-                optgroup.appendChild(option);
-            }
-            select.appendChild(optgroup);
+        for (const group of voiceGroups) {
+            const option = document.createElement("option");
+            option.value = group.group;
+            const flag = GROUP_FLAGS[group.group] || "";
+            option.textContent = `${flag}  ${group.group}`;
+            langSelect.appendChild(option);
         }
 
-        select.addEventListener("change", () => {
-            convertBtn.disabled = !fileInput.files.length || !select.value;
+        langSelect.addEventListener("change", () => {
+            populateVoicesForGroup(langSelect.value);
         });
+
+        document.getElementById("voice-select").addEventListener("change", () => {
+            updateConvertBtn();
+        });
+
     } catch {
-        showError("Failed to load voices from server.");
+        showError("Error al cargar las voces del servidor.");
     }
 });
+
+// ── Spinner style injected for loading state ─────────────────────────
+
+const style = document.createElement("style");
+style.textContent = `
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.8s linear infinite; }
+`;
+document.head.appendChild(style);

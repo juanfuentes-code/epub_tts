@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,50 +8,87 @@
 </head>
 <body>
     <div id="app">
+
+        <!-- ── Header ─────────────────────────────────────────── -->
         <header>
+            <div class="header-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+                    <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                </svg>
+            </div>
             <h1>EPUB to Audio</h1>
-            <p class="subtitle">Convert ebooks to audio using macOS text-to-speech</p>
+            <p class="subtitle">Convierte tus ebooks a audio usando text-to-speech de macOS</p>
         </header>
 
-        <!-- Upload Section -->
+        <!-- ── Upload Section ─────────────────────────────────── -->
         <section id="upload-section">
             <form id="upload-form">
-                <div class="form-group">
-                    <label for="voice-select">Voice</label>
-                    <select id="voice-select" name="voice_id" required>
-                        <option value="" disabled selected>Loading voices...</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="rate-slider">
-                        Speed — <span id="rate-display">175</span> wpm
-                    </label>
-                    <div class="slider-row">
-                        <span class="slider-hint">Slow</span>
-                        <input type="range" id="rate-slider" name="rate"
-                               min="80" max="400" value="175" step="5">
-                        <span class="slider-hint">Fast</span>
+
+                <!-- Idioma + Voz (two columns) -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="language-select">Idioma</label>
+                        <select id="language-select">
+                            <option value="" disabled selected>Seleccionar...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="voice-select">Voz</label>
+                        <select id="voice-select" name="voice_id" required disabled>
+                            <option value="" disabled selected>Seleccionar...</option>
+                        </select>
                     </div>
                 </div>
+
+                <!-- Velocidad -->
                 <div class="form-group">
-                    <label for="epub-file">EPUB File</label>
+                    <label for="rate-slider">
+                        Velocidad &mdash; <span id="rate-display">175</span> ppm
+                    </label>
+                    <div class="slider-row">
+                        <span class="slider-hint">Lento</span>
+                        <input type="range" id="rate-slider" name="rate"
+                               min="80" max="400" value="175" step="5">
+                        <span class="slider-hint">Rápido</span>
+                    </div>
+                </div>
+
+                <!-- Archivo EPUB -->
+                <div class="form-group">
+                    <label>Archivo EPUB</label>
                     <div id="drop-zone">
                         <input type="file" id="epub-file" accept=".epub" required>
-                        <p class="drop-text">Choose a file or drag it here</p>
+                        <div class="upload-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <p class="drop-title">Arrastra tu archivo EPUB aquí</p>
+                        <p class="drop-sub">o haz clic para seleccionar</p>
                         <p id="file-name" class="file-name hidden"></p>
                     </div>
                 </div>
-                <button type="submit" id="convert-btn" disabled>Convert to Audio</button>
+
+                <button type="submit" id="convert-btn" disabled>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l1.09 3.26L16.5 4l-1.85 3.03L18 9l-3.41.28L12 12l-2.59-2.72L6 9l3.35-1.97L7.5 4l3.41 1.26L12 2z"/>
+                        <path d="M5 17l.73 2.18L8 18.5l-1.23 2.02L9 22l-2.27.19L5 24l-1.73-1.81L1 22l2.23-1.31L2 18.5l2.27.68L5 17z" opacity=".6"/>
+                    </svg>
+                    Convertir a Audio
+                </button>
             </form>
         </section>
 
-        <!-- Player Section -->
+        <!-- ── Player Section ─────────────────────────────────── -->
         <section id="player-section" class="hidden">
+
             <div id="progress-area">
-                <div id="progress-bar">
-                    <div id="progress-fill"></div>
-                </div>
-                <p id="progress-text">Preparing...</p>
+                <div id="progress-bar"><div id="progress-fill"></div></div>
+                <p id="progress-text">Preparando...</p>
             </div>
 
             <div id="audio-player-area">
@@ -63,27 +100,37 @@
             </div>
 
             <div id="chapter-list">
-                <h3>Chapters</h3>
+                <h3>Capítulos</h3>
                 <ul id="chapters-ul"></ul>
             </div>
 
             <div id="download-area" class="hidden">
-                <a id="download-link" class="btn-download" download="audiobook.mp3">
-                    Download Complete MP3
+                <a id="download-link" class="btn-download" download="audiolibro.mp3">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Descargar MP3 completo
                 </a>
             </div>
 
             <button id="new-btn" class="btn-secondary" onclick="location.reload()">
-                Convert another EPUB
+                Convertir otro EPUB
             </button>
         </section>
 
-        <!-- Error display -->
+        <!-- ── Error ───────────────────────────────────────────── -->
         <div id="error-area" class="hidden">
             <p id="error-message"></p>
         </div>
-    </div>
 
+        <!-- ── Footer ─────────────────────────────────────────── -->
+        <footer>
+            <p>Powered by macOS Text-to-Speech &bull; Audio generado localmente</p>
+        </footer>
+
+    </div>
     <script src="/static/app.js"></script>
 </body>
 </html>
