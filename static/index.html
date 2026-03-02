@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPUB to Audio</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>EPUB to Audio</h1>
+            <p class="subtitle">Convert ebooks to audio using macOS text-to-speech</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section id="upload-section">
+            <form id="upload-form">
+                <div class="form-group">
+                    <label for="voice-select">Voice</label>
+                    <select id="voice-select" name="voice_id" required>
+                        <option value="" disabled selected>Loading voices...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rate-slider">
+                        Speed — <span id="rate-display">175</span> wpm
+                    </label>
+                    <div class="slider-row">
+                        <span class="slider-hint">Slow</span>
+                        <input type="range" id="rate-slider" name="rate"
+                               min="80" max="400" value="175" step="5">
+                        <span class="slider-hint">Fast</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="epub-file">EPUB File</label>
+                    <div id="drop-zone">
+                        <input type="file" id="epub-file" accept=".epub" required>
+                        <p class="drop-text">Choose a file or drag it here</p>
+                        <p id="file-name" class="file-name hidden"></p>
+                    </div>
+                </div>
+                <button type="submit" id="convert-btn" disabled>Convert to Audio</button>
+            </form>
+        </section>
+
+        <!-- Player Section -->
+        <section id="player-section" class="hidden">
+            <div id="progress-area">
+                <div id="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+                <p id="progress-text">Preparing...</p>
+            </div>
+
+            <div id="audio-player-area">
+                <div id="now-playing">
+                    <span id="chapter-label"></span>
+                    <span id="chunk-label"></span>
+                </div>
+                <audio id="audio-player" controls></audio>
+            </div>
+
+            <div id="chapter-list">
+                <h3>Chapters</h3>
+                <ul id="chapters-ul"></ul>
+            </div>
+
+            <div id="download-area" class="hidden">
+                <a id="download-link" class="btn-download" download="audiobook.mp3">
+                    Download Complete MP3
+                </a>
+            </div>
+
+            <button id="new-btn" class="btn-secondary" onclick="location.reload()">
+                Convert another EPUB
+            </button>
+        </section>
+
+        <!-- Error display -->
+        <div id="error-area" class="hidden">
+            <p id="error-message"></p>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
